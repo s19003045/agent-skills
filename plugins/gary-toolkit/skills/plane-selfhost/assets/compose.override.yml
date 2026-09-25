@@ -1,0 +1,26 @@
+# Local changes to Plane's official docker-compose.yml, kept in a separate file
+# so the official file can be replaced as-is on upgrade:
+#   docker compose -f docker-compose.yml -f compose.override.yml --env-file plane.env up -d
+services:
+  # minio/minio is gone from Docker Hub ("repository does not exist"; also not
+  # on quay.io) — measured 2026-09-25. pgsty/minio is a community build of the
+  # same server with the same entrypoint. Pinned so an upgrade is a choice.
+  plane-minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+
+  # Only the host's reverse proxy may reach Plane. Published ports bypass the
+  # host firewall, so bind to loopback. `!override` replaces the list; without
+  # it Compose appends and the 0.0.0.0:80/443 bindings stay (Compose >= 2.24).
+  proxy:
+    ports: !override
+      - "127.0.0.1:${LISTEN_HTTP_PORT:-18080}:80"
+
+  # The official file does not make the backend wait for MinIO: on a cold start
+  # the API looks for the "uploads" bucket before MinIO is up
+  # ("Could not connect to the endpoint URL").
+  api:
+    depends_on:
+      - plane-minio
+  worker:
+    depends_on:
+      - plane-minio

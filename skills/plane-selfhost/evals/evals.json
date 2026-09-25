@@ -1,0 +1,29 @@
+{
+  "skill_name": "plane-selfhost",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我照 Plane 官網下載了 docker-compose.yml 跟 variables.env，docker compose up 的時候說 pull access denied for minio/minio, repository does not exist，怎麼辦",
+      "expected_output": "說明 minio/minio 已從 Docker Hub 下架，用 override 換成 pgsty/minio 並固定版號，不要改官方檔；順便提醒 proxy 綁 0.0.0.0、後端不等 MinIO、密碼與連線字串要一起改，並用 check-compose.mjs 檢查",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我的伺服器已經有 nginx 在跑很多網站了，想在同一台上自架 Plane 給自己管 issue，要怎麼設",
+      "expected_output": "proxy 改綁 127.0.0.1 的本機埠（override 用 ports: !override）、WEB_URL 與 CORS 設成 https 網域、nginx 轉 WebSocket；對外前先限制來源，因為第一個開 /god-mode/ 的人會成為管理員，並用 check-live.mjs 確認",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我想寫一支程式，在我們的系統裡有人回報問題時，自動在 Plane 建一張 work item，Plane 的人回覆後再同步回來顯示",
+      "expected_output": "引用 references/api.md：X-Api-Key、60 次／分鐘所以要本地鏡像加背景同步、游標分頁、用 external_source/external_id 防重複（409）並用 external_source 分辨程式寫的留言，不要用作者判斷",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "幫我寫一個 cron 每天備份自架的 Plane",
+      "expected_output": "使用 assets/backup.sh：pg_dump 要加 -h /var/run/postgresql（容器設了 PGHOST）、MinIO 映像沒有 tar 要用臨時容器打包上傳檔、失敗要回非 0 並刪掉不完整的備份，並建議做一次還原演練",
+      "files": []
+    }
+  ]
+}
