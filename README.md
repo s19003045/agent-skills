@@ -12,6 +12,7 @@
 | [`gas-sheets-app`](skills/gas-sheets-app) | 用 Google 試算表當資料庫、Google 帳號登入、不架後端做出有權限控管的網頁應用。含可直接跑的骨架、本機測試工具、部署流程 | 一個實際開發並部署完成的課程管理系統 |
 | [`shared-agent-instructions`](skills/shared-agent-instructions) | 讓一份專案說明書同時被 Codex（AGENTS.md）與 Claude Code（CLAUDE.md）完整讀到：符號連結在 Windows 變成一行字、Codex 只讀前 32 KiB 且無聲截斷、Codex 不讀 CLAUDE.md。含靜態檢查與「看 Codex 實際收到什麼」的腳本 | 一個要交接給 Windows + Codex 團隊的平台專案 |
 | [`plane-selfhost`](skills/plane-selfhost) | 用 docker compose 自架 Plane 社群版並用 API 串接：官方的 minio/minio 映像已下架、proxy 綁 0.0.0.0 繞過防火牆、後端不等 MinIO、/god-mode/ 先到先得、備份時 pg_dump 要密碼與 MinIO 沒有 tar。含 override、備份腳本、不印機密的設定檢查、線上實例檢查，以及從原始碼查證的 API 事實 | 一個自架 Plane 當 issue 後端的進度牆專案 |
+| [`agent-ready-docs`](skills/agent-ready-docs) | 讓 agent 照 repo 裡的文件開發、換人換 agent 也接得下去的文件分工：說明書只放規則與指路、計畫、點子暫存區、封閉的規格清單、劇本、交接與決策紀錄。附六個踩出來的做法（規則要寫誰在哪天決定、「規則只在哪個檔」、agent 的本機記憶不會交接…）與檢查文件有沒有爛掉的腳本（指到不存在的檔案、索引漏列） | 同一個要交接給 Windows + Codex 團隊的平台專案 |
 
 ---
 
@@ -36,6 +37,7 @@ git clone https://github.com/s19003045/agent-skills.git /tmp/agent-skills
 cp -r /tmp/agent-skills/skills/gas-sheets-app ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/shared-agent-instructions ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/plane-selfhost ~/.codex/skills/
+cp -r /tmp/agent-skills/skills/agent-ready-docs ~/.codex/skills/
 ```
 
 也可以請 Codex 用內建的 `skill-installer` 從這個 repo 的 `skills` 路徑安裝。
