@@ -21,13 +21,26 @@
 
 ### Claude Code
 
-```bash
+在 Claude Code 的對話框裡輸入（這兩行是 Claude Code 的指令，不是 shell 指令）：
+
+```text
 /plugin marketplace add s19003045/agent-skills
+/plugin install gary-toolkit@gary-agent-skills
+```
+
+在終端機裝，用 `claude` 指令：
+
+```bash
+claude plugin marketplace add s19003045/agent-skills
 ```
 
 ```bash
-/plugin install gary-toolkit@agent-skills
+claude plugin install gary-toolkit@gary-agent-skills --scope user
 ```
+
+marketplace 的名稱是 `gary-agent-skills`，不是 repo 名稱 `agent-skills`：Claude Code（2026-11 實測 2.1.330）把
+`agent-skills` 保留給 Anthropic 官方，用這個名稱的 marketplace 會被拒絕加入
+（`The name 'agent-skills' is reserved for official Anthropic marketplaces`）。`claude plugin validate` 不檢查這一點。
 
 ### Codex
 

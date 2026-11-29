@@ -1,5 +1,5 @@
 {
-  "name": "agent-skills",
+  "name": "gary-agent-skills",
   "description": "Gary Wu 的 agent skill 集合。每一份都來自實際做完並部署過的專案，內容以「文件查不到、只能自己踩」的知識為主。同一份 skill 可用於 Claude Code 與 Codex。",
   "owner": {
     "name": "Gary Wu",
