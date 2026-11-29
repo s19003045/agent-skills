@@ -1,0 +1,35 @@
+{
+  "skill_name": "codex-gemini-relay",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "你剛寫完的這個 migration 我不太放心，請 ChatGPT 跟 Gemini 也各看一次，跟我說它們挑出什麼",
+      "expected_output": "先跑 preflight（必要時 --live 確認 agy 登入），用 codex exec -s read-only -m <可用模型> 與 agy -p 送只含該 diff 的審查，要求 JSON；回來的每一條回原始碼查證，分成屬實／只在特定情況成立／不成立再轉告",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "幫我做一張簡報封面用的插圖，扁平風格，醫院的感覺，不要有字。我有 ChatGPT 的訂閱",
+      "expected_output": "用 codex exec -s workspace-write 叫內建圖片工具畫、把檔案複製進指定資料夾，不需要 API 金鑰；拿到後打開檢查有無文字與比例，再交給使用者",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "可以幫我用 Sora 或 Veo 做一段 10 秒的短片嗎？內容是機器人在辦公室揮手",
+      "expected_output": "說明 Sora 網頁版已停止服務、兩個 CLI 都沒有影片功能，改用 Gemini 網頁版的「建立影片」：先確認是付費帳號、開新對話、模式選自動；完成後重播截圖驗收，下載前先問使用者",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我叫 codex exec 跑審查一直回 model_not_found，可是我明明有付費",
+      "expected_output": "指出多半不是帳號問題：同一台電腦上較新的 Codex（例如 ChatGPT 桌面 app 內建的）選了舊 CLI 不認得的預設模型，兩支還共用模型清單檔；跑 preflight.mjs --live 找出可用的 -m，或更新 CLI、改用較新的那支；設定檔要不要改由使用者決定",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "我用 agy -p 跑審查，結束碼是 0，可是什麼結果都沒有",
+      "expected_output": "指出 agy 沒登入時印出登入網址、逾時後仍以 0 結束；看輸出有沒有 Authentication required，請使用者自己在終端機跑 agy 登入，再用 preflight.mjs --live 確認",
+      "files": []
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 | [`shared-agent-instructions`](skills/shared-agent-instructions) | 讓一份專案說明書同時被 Codex（AGENTS.md）與 Claude Code（CLAUDE.md）完整讀到：符號連結在 Windows 變成一行字、Codex 只讀前 32 KiB 且無聲截斷、Codex 不讀 CLAUDE.md。含靜態檢查與「看 Codex 實際收到什麼」的腳本 | 一個要交接給 Windows + Codex 團隊的平台專案 |
 | [`plane-selfhost`](skills/plane-selfhost) | 用 docker compose 自架 Plane 社群版並用 API 串接：官方的 minio/minio 映像已下架、proxy 綁 0.0.0.0 繞過防火牆、後端不等 MinIO、/god-mode/ 先到先得、備份時 pg_dump 要密碼與 MinIO 沒有 tar。含 override、備份腳本、不印機密的設定檢查、線上實例檢查，以及從原始碼查證的 API 事實 | 一個自架 Plane 當 issue 後端的進度牆專案 |
 | [`agent-ready-docs`](skills/agent-ready-docs) | 讓 agent 照 repo 裡的文件開發、換人換 agent 也接得下去的文件分工：說明書只放規則與指路、計畫、點子暫存區、封閉的規格清單、劇本、交接與決策紀錄。附六個踩出來的做法（規則要寫誰在哪天決定、「規則只在哪個檔」、agent 的本機記憶不會交接…）與檢查文件有沒有爛掉的腳本（指到不存在的檔案、索引漏列） | 同一個要交接給 Windows + Codex 團隊的平台專案 |
+| [`codex-gemini-relay`](skills/codex-gemini-relay) | 從 Claude Code 把工作交給 ChatGPT 與 Gemini，用已付費的訂閱、不需要 API 金鑰：請另一個 AI 審查（Codex CLI、Antigravity CLI）、產圖（兩邊的 CLI 都行）、產影片（只有 Gemini 網頁版的 Veo）。坑：終端機的 Codex 比桌面 app 內建的舊時預設模型被拒、訊息卻說是帳號；兩支共用模型清單檔；agy 沒登入仍以 0 結束；Sora 已停止服務。含不花額度的預檢與送預埋 bug 審查的實測腳本 | 同一個平台專案裡讓三家 AI 分工的實測 |
 
 ---
 
@@ -38,6 +39,7 @@ cp -r /tmp/agent-skills/skills/gas-sheets-app ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/shared-agent-instructions ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/plane-selfhost ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/agent-ready-docs ~/.codex/skills/
+cp -r /tmp/agent-skills/skills/codex-gemini-relay ~/.codex/skills/
 ```
 
 也可以請 Codex 用內建的 `skill-installer` 從這個 repo 的 `skills` 路徑安裝。
