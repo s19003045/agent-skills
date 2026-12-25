@@ -14,6 +14,7 @@
 | [`plane-selfhost`](skills/plane-selfhost) | 用 docker compose 自架 Plane 社群版並用 API 串接：官方的 minio/minio 映像已下架、proxy 綁 0.0.0.0 繞過防火牆、後端不等 MinIO、/god-mode/ 先到先得、備份時 pg_dump 要密碼與 MinIO 沒有 tar。含 override、備份腳本、不印機密的設定檢查、線上實例檢查，以及從原始碼查證的 API 事實 | 一個自架 Plane 當 issue 後端的進度牆專案 |
 | [`agent-ready-docs`](skills/agent-ready-docs) | 讓 agent 照 repo 裡的文件開發、換人換 agent 也接得下去的文件分工：說明書只放規則與指路、計畫、點子暫存區、封閉的規格清單、劇本、交接與決策紀錄。附六個踩出來的做法（規則要寫誰在哪天決定、「規則只在哪個檔」、agent 的本機記憶不會交接…）與檢查文件有沒有爛掉的腳本（指到不存在的檔案、索引漏列） | 同一個要交接給 Windows + Codex 團隊的平台專案 |
 | [`codex-gemini-relay`](skills/codex-gemini-relay) | 從 Claude Code 把工作交給 ChatGPT 與 Gemini，用已付費的訂閱、不需要 API 金鑰：請另一個 AI 審查（Codex CLI、Antigravity CLI）、產圖（兩邊的 CLI 都行）、產影片（只有 Gemini 網頁版的 Veo）。坑：終端機的 Codex 比桌面 app 內建的舊時預設模型被拒、訊息卻說是帳號；兩支共用模型清單檔；agy 沒登入仍以 0 結束；Sora 已停止服務。含不花額度的預檢與送預埋 bug 審查的實測腳本 | 同一個平台專案裡讓三家 AI 分工的實測 |
+| [`home-video-to-3d`](skills/home-video-to-3d) | 把居家巡視影片做成網頁上的卡通風 3D 房子，家人照一週作息在裡面生活，有合成的配樂與音效，再產生去掉私人資料的公開版。含可直接跑的 three.js 骨架（虛構的房子與家人）、把影片拆成帶時間的總覽圖、不開瀏覽器走完一整週的檢查、公開版掃描。坑：直拍影片的寬高是反的、門口一道看不見的牆、剖切設了沒作用、背景分頁量到的格數是假的、改了名字的作息仍公布家裡何時沒人 | 一個實際做完並上線的 3D 住家專案 |
 
 ---
 
@@ -53,6 +54,7 @@ cp -r /tmp/agent-skills/skills/shared-agent-instructions ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/plane-selfhost ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/agent-ready-docs ~/.codex/skills/
 cp -r /tmp/agent-skills/skills/codex-gemini-relay ~/.codex/skills/
+cp -r /tmp/agent-skills/skills/home-video-to-3d ~/.codex/skills/
 ```
 
 也可以請 Codex 用內建的 `skill-installer` 從這個 repo 的 `skills` 路徑安裝。

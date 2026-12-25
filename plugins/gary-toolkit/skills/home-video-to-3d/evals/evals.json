@@ -1,0 +1,35 @@
+{
+  "skill_name": "home-video-to-3d",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我拍了一段家裡走一圈的影片 media/home.mp4，想做成可愛卡通風的 3D，可以在網頁上看，之後還想讓我們一家人在裡面走來走去",
+      "expected_output": "先說明影片截圖會送到 AI 服務、請對方確認沒有拍到證件；把 media/ 排除在版本控制外；用 scripts/video-sheets.mjs 拆總覽圖、對每個門口密集拆圖；複製 assets/starter 改 plan.js，先給平面圖截圖確認房間名稱與左右（帶方向問），不要一次做完才給看",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我用 three.js 做了一間房子，想把牆切低看進去，材質設了 clippingPlanes 可是完全沒有效果，console 也沒有錯誤",
+      "expected_output": "renderer.localClippingEnabled = true；自訂 ShaderMaterial（例如描邊）另外要 clipping: true 與頂點、片段的 clipping #include；切口要用跟著高度走的蓋子蓋住；提醒 Raycaster 仍會打到被切掉的部分，要依高度過濾",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "3D 家裡的人每次走到浴室門口就停住，畫面上看門是開的，沒有東西擋住",
+      "expected_output": "懷疑牆切開門洞後門下面留了一段高度為 0 的牆，碰撞仍然算它；用 wallPieces 的寫法略過高度小於幾公釐的段落；用 check.mjs 對每個門口與每個活動的位置做檢查，而不是只修這一個門",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我家的 3D 版做好了，裡面有我們全家的真名跟作息，想把它放到 GitHub Pages 給朋友看，幫我處理",
+      "expected_output": "用另一個儲存庫、由 make-public.mjs 產生；不只換名字，作息時間也要重新編，因為真實作息會公布家裡沒有人的時段；影片照片與 git 歷史不能進去；掃描含註解與打包後的 dist；詢問平面圖能不能公開；提交前改 noreply email；先開 Pages 再推送；建立公開儲存庫與推送前先問使用者",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "3D 小屋的音效裡有一種刷刷的怪聲，好幾個人一起做家事的時候特別明顯，幫我找出來修掉",
+      "expected_output": "先找出那個時刻正在響的聲音，量亮度、起音與次數；布料類雜訊要降低亮度、放慢起音，並讓多人輪流發聲（人越多每人隔越久）；用 check-sound.mjs 驗證前後數字；明說自己聽不到聲音，請使用者聽過確認",
+      "files": []
+    }
+  ]
+}

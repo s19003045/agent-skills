@@ -1,0 +1,46 @@
+:root {
+  --ink: #4b342b; --paper: #fff8e9; --paper-2: #f8e8c8; --red: #d9544d; --sun: #ffd56b; --line: 2.5px solid var(--ink); --gap: 20px;
+  font-family: 'Hiragino Maru Gothic ProN', 'Yuanti TC', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #bfe6f2; color: var(--ink); -webkit-user-select: none; user-select: none; }
+button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; }
+:is(button, input):focus-visible { outline: 3px solid #3f8fc4; outline-offset: 2px; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+header { position: fixed; top: max(18px, env(safe-area-inset-top)); left: var(--gap); display: grid; gap: 12px; justify-items: start; pointer-events: none; }
+h1 { font-size: 22px; padding: 8px 18px 9px; color: #fff8e9; background: #e2a964; border: var(--line); border-radius: 12px; box-shadow: 0 4px 0 var(--ink); text-shadow: 0 2px 0 var(--ink); }
+#family { display: grid; gap: 7px; pointer-events: auto; }
+#family button { display: grid; grid-template-columns: 34px auto; column-gap: 9px; align-items: center; text-align: left; width: 170px; padding: 4px 12px 5px 5px; background: var(--paper); border: var(--line); border-radius: 24px; }
+#family i { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); display: grid; place-items: center; font-style: normal; }
+#family small { font-size: 13px; font-weight: 600; white-space: nowrap; }
+[aria-pressed=true] { background: var(--sun) !important; }
+.bar { display: flex; align-items: center; background: var(--paper); border: var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); padding: 3px; }
+.bar button { padding: 0 12px; border-radius: 11px; white-space: nowrap; }
+.bar button:hover, #family button:hover { background: var(--paper-2); }
+.modes { position: fixed; top: max(18px, env(safe-area-inset-top)); right: var(--gap); }
+.dock { position: fixed; inset: auto 0 max(18px, env(safe-area-inset-bottom)); padding: 0 var(--gap); display: grid; gap: 11px; justify-items: center; pointer-events: none; }
+.dock > * { pointer-events: auto; max-width: 100%; }
+#rooms { display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 5px; scrollbar-width: none; }
+#rooms button { flex: none; padding: 0 14px; background: var(--c); border: var(--line); border-radius: 22px; box-shadow: 0 3px 0 var(--ink); }
+.time { width: min(940px, 100%); gap: 2px; }
+#play { width: 44px; padding: 0; } #play::before { content: '▶'; } #play.on::before { content: '❚❚'; font-size: 13px; }
+#clock { flex: none; width: 112px; font-size: 19px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+#slider { flex: 1; min-width: 80px; height: 44px; accent-color: var(--red); cursor: pointer; }
+#days { display: flex; } #days button { width: 34px; padding: 0; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+/* 一開始是透明的：位置還沒算出來時，所有標籤都疊在左上角 */
+#labels span { position: absolute; left: 0; top: 0; padding: 2px 10px 3px; font-size: 13px; font-weight: 800; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; white-space: nowrap; opacity: 0; }
+#labels small { display: block; text-align: center; }
+#hint { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2 * var(--gap)); padding: 7px 16px 8px; font-weight: 700; background: var(--paper); border: var(--line); border-radius: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#hint.on { opacity: 1; }
+#stick { position: fixed; right: 20px; bottom: 190px; width: 108px; height: 108px; border: var(--line); border-radius: 50%; background: #fff8e9b0; touch-action: none; }
+#stick i { position: absolute; inset: 30px; border-radius: 50%; background: var(--red); border: var(--line); }
+body:not([data-mode=walk]) #stick { display: none; }
+@media (hover: hover) and (pointer: fine) { #stick { display: none; } }
+@media (max-width: 760px) {
+  :root { --gap: 10px; }
+  h1 { font-size: 15px; padding: 11px 10px; } .modes button { padding: 0 8px; font-size: 14px; }
+  #family { grid-auto-flow: column; } #family button { width: 44px; height: 44px; padding: 0; grid-template-columns: 1fr; place-items: center; border-radius: 50%; } #family :is(b, small) { display: none; }
+  #stick { bottom: 246px; } /* 時間列在手機上是三行，搖桿要讓開，不然會蓋住房間按鈕 */
+  .time { flex-wrap: wrap; justify-content: space-between; padding: 3px 8px; } #slider { order: 9; flex-basis: 100%; } #days { order: 8; } #clock { width: auto; font-size: 17px; } #hint { top: 132px; font-size: 14px; }
+}

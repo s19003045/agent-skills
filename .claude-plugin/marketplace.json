@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "gary-toolkit",
-      "description": "實戰踩出來的開發 skill：用 Google 試算表當資料庫、不架後端做出有權限控管的網頁應用（含骨架、測試工具與部署流程）；讓 Codex 與 Claude Code 共用一份完整讀得到的專案說明書（含檢查與實測腳本）；自架 Plane 社群版與 API 串接（含 override、備份與檢查腳本）；讓 agent 照文件開發的專案文件分工（含骨架與文件爛掉的檢查腳本）；從 Claude Code 把審查、產圖、產影片交給 ChatGPT 與 Gemini（含預檢與實測腳本）。",
+      "description": "實戰踩出來的開發 skill：用 Google 試算表當資料庫、不架後端做出有權限控管的網頁應用（含骨架、測試工具與部署流程）；讓 Codex 與 Claude Code 共用一份完整讀得到的專案說明書（含檢查與實測腳本）；自架 Plane 社群版與 API 串接（含 override、備份與檢查腳本）；讓 agent 照文件開發的專案文件分工（含骨架與文件爛掉的檢查腳本）；從 Claude Code 把審查、產圖、產影片交給 ChatGPT 與 Gemini（含預檢與實測腳本）；把居家影片做成網頁上的卡通風 3D 房子，讓家人照一週作息在裡面生活，並產生去掉私人資料的公開版（含 three.js 骨架、影片拆圖與整週模擬檢查）。",
       "source": "./plugins/gary-toolkit",
       "category": "development",
       "author": {

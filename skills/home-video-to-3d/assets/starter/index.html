@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>我們家的一天</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="我們家的 3D 模型"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <header><h1>我們家的一天</h1><div id="family" role="group" aria-label="家人"></div></header>
+  <div class="modes bar" role="group" aria-label="檢視方式">
+    <button data-mode="model">模型</button><button data-mode="plan">平面圖</button><button data-mode="walk">走進去</button>
+  </div>
+  <div class="dock">
+    <nav id="rooms" aria-label="房間"></nav>
+    <div class="time bar">
+      <button id="play" aria-label="暫停"></button><button id="rate" aria-label="時間速度"></button><button id="sound"></button>
+      <output id="clock"></output><input id="slider" type="range" min="0" max="1439" step="1" aria-label="時刻" />
+      <div id="days" role="group" aria-label="星期"></div>
+    </div>
+  </div>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <p id="hint" role="status"></p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
